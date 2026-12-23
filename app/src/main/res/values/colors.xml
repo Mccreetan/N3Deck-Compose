@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="n3_bg">#0B1018</color>
+    <color name="n3_surface">#131B28</color>
+    <color name="n3_teal">#59E1D0</color>
+    <color name="n3_amber">#FFB45C</color>
+</resources>

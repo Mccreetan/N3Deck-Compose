@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">N3Deck</string>
+    <string name="accessibility_label">N3Deck 全局控制</string>
+    <string name="accessibility_summary">让 N3 的实体按键执行返回、主页、截屏、手势与文本输入</string>
+    <string name="accessibility_description">N3Deck 使用无障碍服务，把你按下妙联宝 N3 实体按键时分配的操作发送给安卓系统：例如返回上一级、回到主屏幕、展开通知栏、在屏幕上点按或滑动、向当前输入框填入文字以及截屏。服务只在你触发相应动作时工作，不收集、也不上传任何内容。</string>
+    <string name="notification_channel_name">N3 设备连接</string>
+    <string name="notification_channel_desc">保持妙联宝 N3 的 USB 连接与即时响应</string>
+</resources>
