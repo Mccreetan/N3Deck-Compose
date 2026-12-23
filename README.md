@@ -14,20 +14,28 @@ N3Deck 是一个用 Kotlin 与 Jetpack Compose 编写的 Android 原生应用。
 
 ## 直接安装
 
-- **APK**：[从 GitHub Release 下载 N3Deck-v1.0.1.apk](https://github.com/Mccreetan/N3Deck-Compose/releases/download/v1.0.1/N3Deck-v1.0.1.apk)（约 10.9 MB）
+- **APK**：[从 GitHub Release 下载 N3Deck-v1.0.2.apk](https://github.com/Mccreetan/N3Deck-Compose/releases/download/v1.0.2/N3Deck-v1.0.2.apk)（约 10.9 MB）
 - **源码**：[Mccreetan/N3Deck-Compose](https://github.com/Mccreetan/N3Deck-Compose)
-- **包名 / 版本**：`com.n3deck.app` / `1.0.1`（versionCode 2）
+- **包名 / 版本**：`io.github.mccreetan.n3deck` / `1.0.2`（versionCode 3）
 - **系统要求**：Android 8.0（API 26）及以上；设备必须支持 **USB Host / OTG**。界面面向手机或平板，当前固定为竖屏。
 - **签名**：为方便直接侧载，Release APK 使用本机 Android Debug 证书签名，已通过 APK Signature Scheme v2 校验。它可以安装、覆盖升级同签名的调试包；**上架应用商店或面向公众长期分发前，请换用你自己的正式签名密钥重新打包**。
-- **APK SHA-256**：`77EBCD4F42DAF6A0E7BA159C13054DDC1D3BACD5C896862A35AA16D8130766B5`
+- **APK SHA-256**：`3D6E1B64EFE4A6BA0611095BDD53C6EFD80B0A73B0B26FF809E2C8BCD453B9B4`
 
 在手机上打开「允许安装未知来源应用」后安装 APK；或通过 adb 安装：
 
 ```powershell
-adb install -r .\N3Deck-v1.0.1.apk
+adb install -r .\N3Deck-v1.0.2.apk
 ```
 
 ## 更新记录
+
+### v1.0.2 — 独立包名
+
+- **更换 `applicationId` / `namespace`**：由 `com.n3deck.app` 迁移为 `io.github.mccreetan.n3deck`，避免与同一仓库账号下 `Mccreetan/N3Deck` 现有应用的包名冲突，可与原 `com.n3deck.app` 应用同时安装。
+- **完整迁移**：Kotlin 源码目录、全部 `package` / `import`、`BuildConfig` / `R`、USB 动态权限 action 与无障碍组件注册均改用新包名；APK 的 DEX、manifest 与资源中不再包含旧包名。
+- **版本**：`versionName` `1.0.1` → `1.0.2`，`versionCode` `2` → `3`。
+- **升级注意**：更换包名后这是 Android 眼中的全新应用，不能覆盖安装旧包名版本；旧包的本地场景、设置与活动记录不会自动迁移。旧包已授权的 USB 访问权限、无障碍服务与相机权限，需要在新包中重新授权或开启。
+- **校验**：模拟器中与原 `com.n3deck.app` 应用同时存在、互不覆盖；新包冷启动正常，媒体音量试运行与回执记录正常。完整 APK 的 SHA-256 见上方「直接安装」。
 
 ### v1.0.1 — 真机握手修复
 
@@ -70,7 +78,7 @@ adb install -r .\N3Deck-v1.0.1.apk
 | 无屏实体键 B7–B9 | 3 | 按下触发 |
 | 左小旋钮 / 右小旋钮 / 大旋钮 | 3 | **左旋、右旋、按下**三种手势分别绑定，共 9 个动作槽 |
 
-合计 **18 个可绑定槽位**。物理控件与 N3 的映射定义在 [N3Protocol.kt](app/src/main/java/com/n3deck/app/protocol/N3Protocol.kt)。
+合计 **18 个可绑定槽位**。物理控件与 N3 的映射定义在 [N3Protocol.kt](app/src/main/java/io/github/mccreetan/n3deck/protocol/N3Protocol.kt)。
 
 ### 3. 场景、模板与持久化
 
@@ -98,7 +106,7 @@ adb install -r .\N3Deck-v1.0.1.apk
 - **试运行当前动作**：不保存、不改变已有配置，直接在当前手机/平板上执行并记录结果；
 - 点「保存」持久化，并同步到已连接的 N3。
 
-动作以 [ActionModels.kt](app/src/main/java/com/n3deck/app/model/ActionModels.kt) 为准，共 31 种（包含「未绑定 / 清空」）：
+动作以 [ActionModels.kt](app/src/main/java/io/github/mccreetan/n3deck/model/ActionModels.kt) 为准，共 31 种（包含「未绑定 / 清空」）：
 
 | 分类 | 动作 |
 | --- | --- |
@@ -144,7 +152,7 @@ adb install -r .\N3Deck-v1.0.1.apk
 ## 技术实现
 
 ```
-app/src/main/java/com/n3deck/app/
+app/src/main/java/io/github/mccreetan/n3deck/
 ├── MainActivity.kt              单 Activity，Compose 四 Tab + 编辑器，权限请求接线
 ├── N3Application.kt             应用级 Repository / Runtime / USB 会话初始化
 ├── DeckViewModel.kt             UI 状态桥接
@@ -166,7 +174,7 @@ app/src/main/java/com/n3deck/app/
 
 ### N3 USB 协议实现说明
 
-协议实现位于 [N3Protocol.kt](app/src/main/java/com/n3deck/app/protocol/N3Protocol.kt) 与 [N3Session.kt](app/src/main/java/com/n3deck/app/usb/N3Session.kt)，基于对妙联宝 N3 电脑端 USB / HID 行为的分析：
+协议实现位于 [N3Protocol.kt](app/src/main/java/io/github/mccreetan/n3deck/protocol/N3Protocol.kt) 与 [N3Session.kt](app/src/main/java/io/github/mccreetan/n3deck/usb/N3Session.kt)，基于对妙联宝 N3 电脑端 USB / HID 行为的分析：
 
 - 匹配 `VID = 0x6603`、`PID = 0x1002` 的 USB 设备；
 - 找到 HID 接口的输入 / 输出端点，以原始 USB 传输发送 **1024 字节 OUT 报告**、读取 **512 字节 IN 报告**，不经过 Android HID 高层封装，也不附加 report ID；
@@ -183,13 +191,15 @@ app/src/main/java/com/n3deck/app/
 
 | 项目 | 结果 |
 | --- | --- |
-| `assembleRelease` 完整构建 | v1.0.1 成功；`lintVitalRelease` 通过 |
+| `assembleRelease` 完整构建 | v1.0.2 成功；`lintVitalRelease` 通过 |
 | 协议回归测试 | `N3ProtocolTest` 7/7 通过：命令帧字节、变长 tag、亮度钳位、LCD 头、图片分片、按键/旋钮解码、非法输入 |
-| v1.0.1 安装覆盖升级（模拟器） | `versionCode=2` / `versionName=1.0.1`，覆盖安装成功，冷启动正常 |
+| v1.0.2 独立安装与共存（模拟器） | `applicationId=io.github.mccreetan.n3deck`，`versionCode=3` / `versionName=1.0.2`；安装后与已装的原 `com.n3deck.app` 应用同时存在，互不覆盖，新包冷启动正常 |
 | APK 校验 | `apksigner verify` 通过，APK Signature Scheme v2 为 true |
-| 冷启动 / 四个 Tab / 动作编辑器 / 动作类型面板 | 正常渲染，无崩溃；动作类型面板显示「31 种动作 · 5 个分类」 |
+| APK 包名扫描 | DEX 中只存在 `io.github.mccreetan.n3deck`，不包含 `com.n3deck.app`；manifest 的启动 Activity、Application 与 USB 组件均为新包名 |
+| 冷启动 / 四个 Tab / 动作编辑器 / 动作类型面板 | 正常渲染，无崩溃；动作类型面板显示「31 种动作 · 6 个分类」 |
 | 场景（同源代码构建阶段） | 新建场景并复制当前 18 个绑定，创建后成为当前场景；再次启动仍保留（确认写入私有 preferences） |
-| 媒体动作（最终 v1.0.1） | 编辑器「试运行」音量 +：模拟器系统媒体音量实际 8 → 9，Toast 显示当前百分比，设置页记录为成功 |
+| 媒体动作（最终 v1.0.2） | 编辑器「试运行」音量 +：模拟器系统媒体音量实际 9 → 10，Toast 显示当前百分比，设置页记录为成功 |
+| v1.0.1 安装覆盖升级（模拟器） | `versionCode=2` / `versionName=1.0.1`，覆盖安装旧版成功（历史验证；v1.0.2 因换包名改为独立安装） |
 | 手电筒授权链路（最终 APK，模拟器虚拟相机） | 首次点击 → 系统相机权限弹窗 → 允许 → 自动执行 → Toast「手电筒已开启」；再次点击 → 「手电筒已关闭」；两条成功日志可见 |
 | 无设备时点击连接 | 控制台显示「未检测到 N3，请通过 OTG 连接后重试」，无崩溃 |
 | 日志 | 全流程 `logcat` 未出现 `FATAL EXCEPTION` |
@@ -201,11 +211,11 @@ app/src/main/java/com/n3deck/app/
 
 **本机开发环境没有把 N3 直接接到运行 App 的 Android 设备上**：N3 连接在这台 Windows 电脑上，而构建 / 验证是在 Android 模拟器里完成的。模拟器没有真实 USB N3；手电筒测试走的是模拟器的虚拟相机，能证明权限链与开关流程，但不能覆盖所有真机相机被占用等兼容情况。因此，Android 模拟器能证明 UI、存储、动作执行、权限链、编译打包，但**不能替代真实 N3 的端到端验收**。
 
-v1.0.0 的首轮真机反馈暴露了 `QUCMD` / `CONNECT` 的长度校验缺陷，已在 v1.0.1 修复并加入字节级单测。但 v1.0.1 的 USB 枚举、握手与图像回显仍需要你在真实 N3 上复测。请在真机安装后按清单测试：
+v1.0.0 的首轮真机反馈暴露了 `QUCMD` / `CONNECT` 的长度校验缺陷，已在 v1.0.1 修复并加入字节级单测；v1.0.2 只迁移包名和版本号，协议与动作逻辑不变。USB 枚举、握手与图像回显仍需要你在真实 N3 上复测。请在真机安装后按清单测试：
 
 1. **USB 枚举、授权与握手**：OTG 接入后允许权限，观察六块 LCD 是否点亮并出现当前场景；确认拔插重新枚举正常。
-2. **图像显示**：六块键的内容是否为正立、正确按键、正确颜色；若整体方向不一致，只需调整 [TileRenderer.kt](app/src/main/java/com/n3deck/app/render/TileRenderer.kt) 的旋转方向后重新打包。
-3. **物理事件**：逐一按 K1–K6、B7–B9、三个旋钮的左右旋转与按下，观察「最近活动」记录是否对应预期动作；若某个事件码不符，在 [N3Protocol.kt](app/src/main/java/com/n3deck/app/protocol/N3Protocol.kt) 的 `decodeInput` 调整映射。
+2. **图像显示**：六块键的内容是否为正立、正确按键、正确颜色；若整体方向不一致，只需调整 [TileRenderer.kt](app/src/main/java/io/github/mccreetan/n3deck/render/TileRenderer.kt) 的旋转方向后重新打包。
+3. **物理事件**：逐一按 K1–K6、B7–B9、三个旋钮的左右旋转与按下，观察「最近活动」记录是否对应预期动作；若某个事件码不符，在 [N3Protocol.kt](app/src/main/java/io/github/mccreetan/n3deck/protocol/N3Protocol.kt) 的 `decodeInput` 调整映射。
 4. **场景与亮度**：切换场景、改键保存后 N3 是否重新渲染；亮度滑块、调暗 / 调亮、息屏 / 唤醒是否生效。
 5. **后台保活**：连接后锁屏、切换 App、长时间待机，确认 USB 链路与前景服务在你的机型上稳定；若被系统杀掉，尝试放宽电池优化限制。
 6. **依赖权限的动作**：开启无障碍后实际触发返回 / 主屏 / 截屏 / 填入文本 / 手势宏；在真机相机上试手电筒；填写真实城市验证天气卡片（天气代码已包含，但未完成在线接口与逐城实测）。

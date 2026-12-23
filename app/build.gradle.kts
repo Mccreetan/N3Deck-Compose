@@ -6,15 +6,15 @@ plugins {
 }
 
 android {
-    namespace = "com.n3deck.app"
+    namespace = "io.github.mccreetan.n3deck"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.n3deck.app"
+        applicationId = "io.github.mccreetan.n3deck"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.2"
         vectorDrawables.useSupportLibrary = true
     }
 
